@@ -5,3 +5,8 @@
 # Add an `overrides` entry here, scoped to the parent that pins it, when a
 # development dependency pins a release with a published advisory.
 packages: []
+overrides:
+  # @module-federation/dts-plugin pins ws 8.21.3 exactly, which GHSA-37g9-w4hg-h9qr
+  # (memory exhaustion through automatic pong replies) affects; 8.23.0 fixes it.
+  # Drop this entry once the plugin pins a release that has the fix.
+  '@module-federation/dts-plugin>ws': 8.23.1
